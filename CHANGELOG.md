@@ -19,6 +19,7 @@ All notable changes to Labdex are listed here. The format follows
 - Proxmox nodes show their storages, ZFS pools, disks, bridges and VLANs, and the runbook of a VM or LXC lists the storages and bridges it needs on the node (#89).
 - Linux hosts show their CPU cores and memory, read over SSH from `nproc` and `/proc/meminfo` (#185).
 - Keyboard users can skip the header and jump straight to the main content (#156).
+- Containers show their passed-through devices and added capabilities in the runtime section (#183).
 
 ### Changed
 - Large homelabs and long scan histories are much faster: a scan no longer reads every kept scan and reads up to 8 sources at the same time, and entry pages, runbooks, the export and the search take less time.
