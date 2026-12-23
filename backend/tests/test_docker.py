@@ -41,7 +41,10 @@ def inspect(name="wordpress-db-1", service="db", depends=None):
             "Labels": labels,
         },
         "State": {"Status": "running", "Health": {"Status": "healthy"}},
-        "HostConfig": {"RestartPolicy": {"Name": "always"}, "Devices": ["/dev/ttyUSB0:/dev/ttyUSB0", "/dev/dri:/dev/dri"], "CapAdd": ["SYS_ADMIN", "NET_ADMIN"],
+        "HostConfig": {"RestartPolicy": {"Name": "always"}, "Devices": [
+                {"PathOnHost": "/dev/ttyUSB0", "PathInContainer": "/dev/ttyUSB0", "CgroupPermissions": "rwm"},
+                {"PathOnHost": "/dev/dri", "PathInContainer": "/dev/dri", "CgroupPermissions": "rwm"},
+            ], "CapAdd": ["SYS_ADMIN", "NET_ADMIN"],
             "Memory": 0, "NanoCpus": 1500000000},
         "NetworkSettings": {
             "Ports": {"3306/tcp": None, "8080/tcp": [{"HostIp": "", "HostPort": "8080"}]},
