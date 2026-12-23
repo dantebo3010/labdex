@@ -8,6 +8,7 @@ All notable changes to Labdex are listed here. The format follows
 ## [Unreleased]
 
 ### Added
+- Download a backup of everything Labdex stores and restore it on the sources page, or with `/api/backup` (#93).
 - HTTPS domains show who issued their certificate and when it expires, read with a TLS handshake; a security hint warns 14 days before. Turn it off per proxy source with `check_certificates: false` (#76).
 - Italian translation of the web UI (#186).
 - AdGuard Home and Pi-hole appear as DNS servers with their blocklists, custom rules, upstream servers and clients or groups; the runbook of their host lists what to enter again (#112).
