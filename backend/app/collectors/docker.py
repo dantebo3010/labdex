@@ -154,6 +154,8 @@ def container_entity(attrs: dict[str, Any], image: dict[str, Any] | None = None)
                     mask_argv(entrypoint) if entrypoint != image_config.get("Entrypoint") else None
                 ),
                 "privileged": host_config.get("Privileged", False),
+                "devices": sorted(host_config.get("Devices") or []),
+                "cap_add": sorted(host_config.get("CapAdd") or []),
                 "memory_limit_bytes": host_config.get("Memory") or None,
                 "cpu_limit": nano_cpus / 1e9 if nano_cpus else None,
             },
