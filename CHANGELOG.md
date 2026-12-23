@@ -8,6 +8,7 @@ All notable changes to Labdex are listed here. The format follows
 ## [Unreleased]
 
 ### Added
+- Prometheus metrics about the last scan, the sources and the database at `/metrics`, turned on with `LABDEX_METRICS=1` (#92).
 - Download a backup of everything Labdex stores and restore it on the sources page, or with `/api/backup` (#93).
 - HTTPS domains show who issued their certificate and when it expires, read with a TLS handshake; a security hint warns 14 days before. Turn it off per proxy source with `check_certificates: false` (#76).
 - Italian translation of the web UI (#186).
