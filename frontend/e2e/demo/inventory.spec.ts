@@ -35,6 +35,13 @@ test.describe('inventory and entity pages', () => {
 		);
 	});
 
+	test('a domain shows who issued its certificate and when it expires', async ({ page }) => {
+		await page.goto('/');
+		await page.getByRole('link', { name: /^nas\.home\.example/ }).click();
+		await expect(page.getByText('Example Home CA')).toBeVisible();
+		await expect(page.getByText('Expires', { exact: true })).toBeVisible();
+	});
+
 	test('a Proxmox node shows its storage and network', async ({ page }) => {
 		await page.goto('/');
 		await page.getByRole('link', { name: /^pve1/ }).first().click();

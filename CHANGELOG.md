@@ -8,6 +8,7 @@ All notable changes to Labdex are listed here. The format follows
 ## [Unreleased]
 
 ### Added
+- HTTPS domains show who issued their certificate and when it expires, read with a TLS handshake; a security hint warns 14 days before. Turn it off per proxy source with `check_certificates: false` (#76).
 - Italian translation of the web UI (#186).
 - AdGuard Home and Pi-hole appear as DNS servers with their blocklists, custom rules, upstream servers and clients or groups; the runbook of their host lists what to enter again (#112).
 - Download the topology as SVG, PNG or draw.io file, with the boxes where you moved them (#77).
@@ -21,6 +22,7 @@ All notable changes to Labdex are listed here. The format follows
 ### Fixed
 - In the topology, Tab highlights each box, screen readers announce its name and kind, and Enter opens the entry (#188).
 - The note editor keeps the draft and shows an error when a save fails (#176).
+- Traefik routers with `tls: true` and no further TLS settings are shown as HTTPS (#76).
 
 ## [0.3.0] - 2026-12-21
 

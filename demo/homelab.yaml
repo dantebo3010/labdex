@@ -241,7 +241,7 @@ entities:
         router: nas@file
         entry_points: [websecure]
         upstreams: [{url: "http://10.0.10.60:5000", host: 10.0.10.60, port: 5000}]
-      tls: {https: true, certificate: nas.home.example, provider: letsencrypt, expires_on: "2027-02-14T09:12:00Z"}
+      tls: {https: true, certificate: nas.home.example, issuer: Example Home CA, names: [nas.home.example], covers_domain: true, expires_on: "2099-02-14T09:12:00Z"}
   # Local DNS and DHCP from AdGuard Home
   - kind: dns_server
     id: adguard-dns
